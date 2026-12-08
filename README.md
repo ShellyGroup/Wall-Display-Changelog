@@ -33,16 +33,8 @@ At some future point those devices will eventually stop receiving updates.
 
 ## Modern devices OTA Updates
 
-Please keep in mind that until 2.8.0 modern devices did not support downgrading. Therefore, if you installed a beta update, you could not go back to the stable until
-a newer version was uploaded.
-
-Since 2.8.0 there is one way back: Settings -> Reset device -> "Uninstall all updates" returns the display to the software version it was shipped with. Your devices, rooms and
-settings are normally kept, though in rare cases Android resets them, so be ready to set the display up again. A display shipped with a version older than 2.6.2 is always
-reset to factory defaults on the way back, because those versions came out before some of today's devices and features, such as cameras, and cannot load them;
-it says so before you confirm and suggests saving a configuration backup first. From there you can update again
-to whichever version you want.
-
-**N.B.:** Each display can return to only one version of the software, and which one depends on when it was manufactured.
+Please keep in mind that modern devices do not support downgrading. Therefore, if you installed a beta update, you cannot go back to the stable until
+a newer version is uploaded.
 
 ## Legacy devices OTA Updates
 
@@ -57,10 +49,61 @@ With that covered, let's dive into the changelog.
 
 | Stage  | Version |
 |:-------|:--------|
-| Stable | 2.8.5   |
+| Stable | 2.8.6   |
 | Beta   | none    |
 
 # CHANGELOG
+
+## 2.8.6
+
+### New features
+
+* **Shelly Nolu** - a Shelly Nolu light's tile now lists the light's effects, and the one picked runs on the light.
+  The Shelly Nolu Ropix Lite and Neonix Lite are now supported as well.
+* **Button actions** - a dimmable light can now be given "Increase brightness" and "Decrease brightness" as a
+  button's action, as a light group can.
+
+### Changes
+
+* **Uninstall all updates** - the option has been removed from Settings -> Reset device. Because of the security
+  updates, the software on a device can no longer roll back.
+
+### Fixes
+
+* **App store** - fixed an issue where an app that failed to install was reported as installed successfully.
+* **App store** - fixed an issue where the version shown for an installed app could be wrong, and an available update for it could be missed.
+* **Apps** - fixed an issue where the apps screen could show apps that cannot be opened (like the WebViews).
+* **Apps** - fixed an issue where another app could be made the home app, which 2.6.0 was meant to prevent.
+* **Cameras** - fixed an issue where a camera left open in fullscreen could stop showing video and stay on "Connecting...".
+* **Groups** - fixed an issue where a thermostat group's target temperature was shown in Celsius when the device was set
+  to Fahrenheit.
+* **BLU TRV** - fixed an issue where the temperature of a sensor attached to a BLU TRV was shown in Celsius when the
+  device was set to Fahrenheit.
+* **Home screen** - fixed an issue where a sensor's tile could lose some of its readings until the sensor next reported.
+* **Home screen** - fixed an issue where a tile's slider could disappear for a moment.
+* **Home screen** - fixed an issue where a swipe up while editing tiles could leave the top bar unable to close.
+* **Dashboards** - fixed an issue where replacing a tile on a dashboard other than the first could add a new tile instead.
+* **Dashboards** - fixed an issue where the tile of a device removed from the account could stay on a dashboard.
+* **Dashboards** - fixed an issue where the additional dashboards could be missing after the device language was changed.
+* **Dashboards** - fixed an issue where all dashboards could stay empty after the device started up.
+* **Virtual components** - fixed an issue where adding a virtual component with a default value could restart the app.
+* **Scripts** - fixed an issue where `HTTPServer` endpoints always received an empty `query`.
+* **Scripts** - fixed an issue where `atob()`, `btoa()`, `hex2bin()`, `clearTimeout()`, `clearInterval()`,
+  `BLE.GAP.parseManufacturerDataByVendor()` and `BLE.GAP.parseDataByEIRType()` did not work.
+* **Scripts** - fixed an issue where `atob()` and `btoa()` handled binary data incorrectly.
+* **Scripts** - fixed an issue where a Matter light could change colour even though `set()` reported an error.
+* **Scripts** - fixed an issue where scripts received no events from the side buttons of the Wall Display XL.
+* **Side buttons** - fixed an issue where the side buttons of the Wall Display XL reported every press as a single push.
+* **Webhooks** - fixed an issue where a webhook on the release of a Wall Display XL side button never ran.
+* **Thermostat** - fixed an issue where closing the Thermostat settings could cancel a temperature set on the wheel.
+* **Thermostat** - fixed an issue where a device removed from the account could stay in the Thermostat settings.
+* **Thermostat** - fixed an issue where the Thermostat could send another device used as its actuator a great many commands.
+* **Thermostat** - fixed an issue where the app could restart when a device was removed from the account.
+* **Home Assistant** - fixed an issue where the device could perform a soft reboot while the Home Assistant page was open.
+* **Media** - fixed an issue where the device could stop responding shortly after starting up.
+* **Screensaver** - fixed an issue where the home screen could stay active behind the screensaver or while the screen was off.
+* **Shelly Nolu** - fixed an issue where the tiles of Shelly Nolu lights had no brightness slider or colour wheel.
+* **Button actions** - fixed an issue where an action that controls a Shelly Pro RGBWW PM showed no description.
 
 ## 2.8.5
 
