@@ -28,12 +28,12 @@ At some future point those devices will eventually stop receiving updates.
 | SAWD-3A1XE10EU2 | Blake    | Wall Display XL  |
 | SAWD-5A1XX10EU0 | Jenna    | Wall Display X2i |
 | SAWD-6A1XX10EU0 | Cally    | Wall Display X1i |
-| SAWD-4A1XE10US0 | Maverick | Wall Display U1  |
+| SAWD-4A1XE10US0 | Maverick | Wall Display U1i |
 | SAWD-6A0XX0EU0  | Dayna    | Wall Display D1  |
 
 ## Modern devices OTA Updates
 
-Please keep in mind that modern devices do not support downgrading. Therefore, if you installed a beta update, you cannot go back to the stable until
+Please keep in mind that modern devices do not support downgrading. Therefore, if you installed a beta update, you can not go back to the stable until
 a newer version is uploaded.
 
 ## Legacy devices OTA Updates
@@ -49,10 +49,52 @@ With that covered, let's dive into the changelog.
 
 | Stage  | Version |
 |:-------|:--------|
-| Stable | 2.8.6   |
+| Stable | 2.8.7   |
 | Beta   | none    |
 
 # CHANGELOG
+
+## 2.8.7
+
+### Security Fixes
+
+* **Shelly Cloud** - fixed an issue where the device's Shelly Cloud key could be read through the local API.
+
+### New features
+
+* **Device photos** - photos of your own can now be put on the home screen tiles. They are uploaded in the web
+  interface, under "Device photos", where they are cropped square and can be deleted again; a tile's photo is
+  chosen on the device, with the photo button in the middle of the tile while editing the dashboard. The photos
+  are part of a settings backup, unless they are left out when it is made.
+
+### Improvements
+
+* **Matter thermostats and air conditioners** - the target temperature on their tiles now changes in half degrees,
+  and the step can be set from 0.1 to 1 degree in each device's settings.
+* **Home Assistant** - the Home Assistant page can now use the Wall Display's microphone and camera, for example
+  for Home Assistant's voice assistant. Only the configured Home Assistant server is given them. The browser allows
+  this only when Home Assistant is opened over HTTPS with a valid certificate.
+* **BLU TRV** - the tile of a BLU TRV that is not calibrated now says so and can not be used to set it; a tap on it
+  offers to start the calibration, without the Shelly app.
+* **BLU TRV** - a sensor linked to a BLU TRV is now shown on its tile under the name it has in your account.
+* **BLU TRV** - the tile of every calibrated BLU TRV can now be expanded, not only one with sensors linked to it. It
+  shows the battery level of the TRV and of each linked sensor, with the temperature of each BLU H&T, and has a
+  button to start or cancel a boost.
+* **Bluetooth** - switching "RPC over BLE" or "BLE Gateway" on while the device is connected to a 2.4 GHz WiFi
+  network now asks for confirmation first, as Bluetooth can disturb the WiFi connection on that band. This applies
+  to modern devices only.
+* **Virtual components** - the component key shown under the name of a virtual component's tile (boolean:201 and
+  the like) can now be hidden, with "Hide virtual component names" in the General settings.
+
+### Fixes
+
+* **BLU TRV** - fixed an issue where the target temperature of a BLU TRV without a BLU Gateway could not be set from its tile.
+* **Dashboards** - fixed an issue where the dashboards of a Wall Display XL in portrait all opened on the same top page.
+* **Dashboards** - fixed an issue where the tiles of an additional dashboard had no left margin in landscape.
+* **Home screen** - fixed an issue where the two rows of tiles of a Wall Display XL in landscape were of different heights.
+* **Home screen** - fixed an issue where a Wall Display X2 in portrait could move its top row of tiles into the bottom row after an update.
+* **Screensaver** - fixed an issue where the screensaver could show an empty Sonos media block when nothing was playing.
+* **Switch input** - fixed an issue where the switches wired to the device did nothing while a message was shown on the screen.
 
 ## 2.8.6
 
@@ -72,7 +114,7 @@ With that covered, let's dive into the changelog.
 
 * **App store** - fixed an issue where an app that failed to install was reported as installed successfully.
 * **App store** - fixed an issue where the version shown for an installed app could be wrong, and an available update for it could be missed.
-* **Apps** - fixed an issue where the apps screen could show apps that cannot be opened (like the WebViews).
+* **Apps** - fixed an issue where the apps screen could show apps that can not be opened (like the WebViews).
 * **Apps** - fixed an issue where another app could be made the home app, which 2.6.0 was meant to prevent.
 * **Cameras** - fixed an issue where a camera left open in fullscreen could stop showing video and stay on "Connecting...".
 * **Groups** - fixed an issue where a thermostat group's target temperature was shown in Celsius when the device was set
@@ -175,7 +217,7 @@ full build ID.
 
 * **Circuit breakers** - Shelly Pro 1CB, 2CB, 3CB and 4CB circuit breakers can now be switched on and off from
   their tiles, which also show the voltage, how many times the breaker has switched, and whether its safety lock is
-  on. While the latter is on, the tile cannot switch the breaker.
+  on. While the latter is on, the tile can not switch the breaker.
 
 ### Improvements
 
@@ -322,7 +364,7 @@ full build ID.
       instead of asking on a timer; `handle.on( "removed", … )` fires if the device leaves. Matter
       devices also now appear in the general `Shelly.addStatusHandler` feed, as `matter:<id>`.
     * **Devices shared by another Wall Display work too**, both to read and to control — including on
-      Wall Display and Wall Display X2, which cannot add Matter devices of their own.
+      Wall Display and Wall Display X2, which can not add Matter devices of their own.
     * **A metered plug reads as one thing.** Many plugs measure power on a separate Matter endpoint
       from the outlet they switch. That reading is reported on the switch itself — `apower`, `voltage`
       and `current` alongside `output`, exactly as a Shelly metered plug reports it — so an automation
@@ -419,7 +461,7 @@ full build ID.
     inventing one of its own. Give it the name you want before you add it: a system remembers the
     name it saw when it added the display and does not go back for a newer one. Rename the Wall
     Display in the other system and that name stands; the Wall Display will not overwrite it.
-    The names of the individual switches are not sent, and cannot be — Matter leaves naming the
+    The names of the individual switches are not sent, and can not be — Matter leaves naming the
     parts of a device to the system you added it to, so rename those there.
   * **Several at once.** It can belong to more than one system at a time, and you can remove it from
     any one of them without affecting the others.
@@ -428,7 +470,7 @@ full build ID.
     Shelly over the internet, so this is no longer something that has to happen during manufacturing.
     It needs to be done once, from Settings, and the Wall Display restarts afterwards. Until it has
     been done, the Wall Display will not offer itself to other systems at all — it will not present
-    an identity it cannot prove.
+    an identity it can not prove.
   * **It says it is mains powered.** The Wall Display now tells the other system that it runs
     from your mains supply, and that it has no battery at all. If a system still shows it as
     having a battery — the IKEA Home app shows a critical one — that is the other system asking
@@ -452,7 +494,7 @@ full build ID.
 | SAWD-3A1XE10EU2 | Blake    | Wall Display XL  |     5      |          75           |
 | SAWD-5A1XX10EU0 | Jenna    | Wall Display X2i |     3      |          50           |
 | SAWD-6A1XX10EU0 | Cally    | Wall Display X1i |     1      |          50           |
-| SAWD-4A1XE10US0 | Maverick | Wall Display U1  |     1      |          50           |
+| SAWD-4A1XE10US0 | Maverick | Wall Display U1i |     1      |          50           |
 | SAWD-6A0XX0EU0  | Dayna    | Wall Display D1  |     1      |          50           |
 | SAWD-0A1XX10EU1 | Stargate | Wall Display     |     1      |          25           |
 | SAWD-2A1XX10EU1 | Pegasus  | Wall Display X2  |     3      |          25           |
@@ -463,7 +505,7 @@ full build ID.
   devices, rooms, scenes and settings are normally kept, though in rare cases Android resets them, so it
   is worth being ready to set the display up again. The exception is a display shipped with a version
   older than 2.6.2: those versions came out before some of today's devices and features, such as
-  cameras, and cannot load them, so it is reset to factory defaults as well, and the confirmation says so before anything happens and suggests saving a configuration backup first. This is the way back if a newer version, or a beta,
+  cameras, and can not load them, so it is reset to factory defaults as well, and the confirmation says so before anything happens and suggests saving a configuration backup first. This is the way back if a newer version, or a beta,
   does not suit you, since the newer models can not otherwise be sent an older version. That first
   start after it takes longer than usual, and you can install updates again whenever you like. Also
   available over the local API as `Shelly.UninstallAllUpdates`.
@@ -482,7 +524,7 @@ full build ID.
   gigabyte. That eventually left too little free space for an update to unpack, and the update
   failed. The log is now capped and continues into a new file whenever it fills, old ones are
   cleared away by themselves, and an update that is still short of space clears them first and
-  tells you plainly if it cannot go ahead.
+  tells you plainly if it can not go ahead.
 * Fixed tiles disappearing from your dashboards after a restart. The limit on how many tiles you could
   have was counted across every dashboard at once, but only checked against the dashboard you were
   adding to -- so the Wall Display accepted tiles it would later throw away, and the ones over the
@@ -677,7 +719,7 @@ full build ID.
 | SAWD-3A1XE10EU2 | Blake    | Wall Display XL  |     5      |        50         |
 | SAWD-5A1XX10EU0 | Jenna    | Wall Display X2i |     3      |        50         |
 | SAWD-6A1XX10EU0 | Cally    | Wall Display X1i |     1      |        50         |
-| SAWD-4A1XE10US0 | Maverick | Wall Display U1  |     1      |        50         |
+| SAWD-4A1XE10US0 | Maverick | Wall Display U1i |     1      |        50         |
 | SAWD-6A0XX0EU0  | Dayna    | Wall Display D1  |     1      |        50         |
 | SAWD-0A1XX10EU1 | Stargate | Wall Display     |     1      |        25         |
 | SAWD-2A1XX10EU1 | Pegasus  | Wall Display X2  |     3      |        25         |
